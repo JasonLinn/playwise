@@ -4,6 +4,7 @@
   margin-top: 1.5rem;
 }
 .partner {
+  position: relative;
   grid-row: span 3;
   display: grid;
   grid-template-rows: subgrid;
@@ -32,6 +33,23 @@
   font-weight: 700;
   line-height: 1.45;
   text-wrap: balance;
+}
+.projectLink {
+  text-decoration: underline;
+  text-decoration-color: #94a3b8;
+  text-underline-offset: .2em;
+}
+.projectLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.projectLink:hover, .projectLink:focus-visible {
+  color: #1662c4;
+}
+.projectLink:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 .work {
   align-self: start;

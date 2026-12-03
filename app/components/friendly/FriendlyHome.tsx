@@ -4,7 +4,6 @@ import PartnerWall from "./PartnerWall";
 import {
   FiArrowRight,
   FiCheck,
-  FiExternalLink,
   FiHome,
   FiMapPin,
   FiMenu,
@@ -62,55 +61,6 @@ const services = [
       "每天都在重複做一樣的事？我們幫你把表單、預約、提醒串起來，讓事情「自己動起來」，你可以把時間花在更重要的事上。",
     items: ["表單送出後自動通知", "自動整理客戶名單或訂單", "固定時間發訊息、做提醒"],
     link: ["#contact", "聊聊你的流程"],
-  },
-];
-
-type LiveCase = {
-  name: string;
-  type: string;
-  summary: string;
-  did: string[];
-  href: string;
-  domain: string;
-  image: StaticImageData;
-  alt: string;
-  phone?: boolean;
-};
-
-const cases: LiveCase[] = [
-  {
-    name: "宜蘭旅遊通",
-    type: "在地旅遊平台",
-    summary:
-      "宜蘭觀光民宿行銷協會發起的旅遊平台。整合在地店家電子優惠券、合法民宿查詢與活動資訊，用 LINE 登入就能領券。",
-    did: ["平台設計與開發", "LINE 登入領券", "優惠券與民宿查詢"],
-    href: "https://yilanpass.com",
-    domain: "yilanpass.com",
-    image: yilanpass,
-    alt: "宜蘭旅遊通首頁：先領券再出發的搜尋區與熱門優惠券列表",
-  },
-  {
-    name: "衿日林民宿",
-    type: "民宿官網",
-    summary:
-      "冬山河畔的包棟民宿官網。介紹房型與設施、刊登專屬優惠與最新消息，並把官網訂房與 LINE 好友放在客人找得到的地方。",
-    did: ["官網設計與開發", "最新消息後台", "訂房與 LINE 入口"],
-    href: "https://jinbnb.com",
-    domain: "jinbnb.com",
-    image: jinbnb,
-    alt: "衿日林民宿官網首頁：戲水池主視覺與最新消息",
-  },
-  {
-    name: "冬山河漫遊護照",
-    type: "LINE 集章服務",
-    summary:
-      "沿冬山河散步或騎單車的數位護照。用 LINE 開啟後，旅伴角色帶路介紹每一站，到了現場用 GPS 集章，沿途收集旅印。",
-    did: ["LINE LIFF 開發", "GPS 集章", "景點導覽頁"],
-    href: "https://dsrpass.vercel.app",
-    domain: "dsrpass.vercel.app",
-    image: dsrpass,
-    alt: "冬山河漫遊護照 App 內導覽畫面：花精靈旅伴站在冬山河親水公園，下方是景點介紹、路線地圖與集章",
-    phone: true,
   },
 ];
 
@@ -380,55 +330,6 @@ function Cases() {
     <section id="cases" className="scroll-mt-16 bg-white py-20 md:py-28">
       <div className={container}>
         <PartnerWall />
-        <h2 className="mb-6 mt-14 text-2xl font-bold text-slate-900">已上線的作品</h2>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {cases.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`group flex flex-col overflow-hidden ${card} ${cardHover}`}
-            >
-              <div
-                className={`relative flex aspect-[1.5] items-center justify-center overflow-hidden ${
-                  item.phone ? "bg-gradient-to-br from-blue-50 to-teal-50 py-4" : "bg-slate-100"
-                }`}
-              >
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  sizes={item.phone ? "(max-width: 768px) 40vw, 12vw" : "(max-width: 768px) 92vw, 33vw"}
-                  className={
-                    item.phone
-                      ? "h-full w-auto rounded-xl border-[3px] border-gray-800 object-cover object-top shadow-lg"
-                      : "h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  }
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <span className="mb-3 inline-block self-start rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-[#1a73e8]">
-                  {item.type}
-                </span>
-                <h3 className="mb-2 text-xl font-bold tracking-wide text-slate-900 transition-colors group-hover:text-[#1a73e8]">{item.name}</h3>
-                <p className="mb-5 leading-[1.85] text-slate-600">{item.summary}</p>
-                <p className="mb-2 text-xs font-medium tracking-[0.15em] text-slate-400">我們做的</p>
-                <ul className="mb-5 flex flex-wrap gap-1.5">
-                  {item.did.map((d) => (
-                    <li key={d} className="rounded-md bg-slate-50 px-2 py-0.5 text-sm text-slate-600 ring-1 ring-slate-200/70">
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-                <span className={`mt-auto inline-flex items-center gap-1 border-t border-slate-100 pt-4 text-sm font-medium ${blue}`}>
-                  {item.domain}
-                  <FiExternalLink className="h-4 w-4" aria-hidden="true" />
-                  <NewTab />
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
       </div>
     </section>
   );
