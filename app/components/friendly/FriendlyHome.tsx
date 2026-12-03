@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import PartnerWall from "./PartnerWall";
 import {
   FiArrowRight,
   FiCheck,
@@ -378,7 +379,8 @@ function Cases() {
   return (
     <section id="cases" className="scroll-mt-16 bg-white py-20 md:py-28">
       <div className={container}>
-        <SectionTitle eyebrow="Live projects" title="真實案例" sub="替真實客戶做好、已經上線的網站與服務" />
+        <PartnerWall />
+        <h2 className="mb-6 mt-14 text-2xl font-bold text-slate-900">已上線的作品</h2>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {cases.map((item) => (
             <a
